@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coupon Scraper</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="32" height="32">
+      <div>
+        <h1>Coupon Scraper</h1>
+        <p>Costco Insider coupons → Excel</p>
+      </div>
+    </div>
+    <div id="engine" class="pill pill-muted" title="Text-reading (OCR) engine built into the extension">
+      <span class="dot"></span><span id="engineText">Ready</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="welcome" class="banner banner-ok hidden">
+      <div>
+        <strong>Coupon Scraper is installed.</strong>
+        Tip: click the puzzle icon in Chrome's toolbar and pin <em>Coupon Scraper</em> so it's one click away.
+        Paste a link below and press <strong>Start</strong>.
+      </div>
+      <button id="closeWelcome" class="btn btn-ghost btn-sm" type="button">Got it</button>
+    </div>
+
+    <div id="resumeBanner" class="banner banner-info hidden" role="status">
+      <div><strong id="resumeTitle"></strong> <span id="resumeText"></span></div>
+    </div>
+
+    <section class="card" id="newRun">
+      <div class="card-head">
+        <h2>New scrape</h2>
+        <p class="muted">Paste a weekly coupons article, a coupon book article, or the Coupons page to use the latest article. Everything runs inside Chrome; nothing to install.</p>
+      </div>
+
+      <label class="field-label" for="url">Link</label>
+      <div class="url-row">
+        <input id="url" type="url" spellcheck="false" autocomplete="off"
+               placeholder="https://www.costcoinsider.com/costco-november-30th-2026-coupons/">
+        <button id="start" class="btn btn-primary" type="button"><span class="spinner" aria-hidden="true"></span><span id="startLabel">Start</span></button>
+      </div>
+      <div class="chips">
+        <button class="chip" type="button" data-fill="https://www.costcoinsider.com/category/coupons/">Latest from Coupons page</button>
+        <button class="chip" type="button" id="clearUrl">Clear</button>
+      </div>
+      <p id="urlError" class="error hidden" role="alert"></p>
+
+      <div class="options">
+        <div>
+          <span class="field-label">Sheet type</span>
+          <div class="segmented" role="radiogroup" aria-label="Sheet type">
+            <button type="button" role="radio" aria-checked="true" data-mode="auto">Auto</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="weekly">Weekly</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="monthly">Monthly</button>
+          </div>
+          <p class="hint" id="modeHint"></p>
+        </div>
+        <label class="toggle">
+          <input id="showBrowser" type="checkbox">
+          <span class="track"><span class="thumb"></span></span>
+          <span>Show the browser window while it clicks through the pages</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card hidden" id="runCard" aria-live="polite">
+      <ol class="stepper" id="stepper">
+        <li data-step="resolve"><span class="n">1</span><span class="lbl">Find article</span></li>
+        <li data-step="confirm"><span class="n">2</span><span class="lbl">Confirm</span></li>
+        <li data-step="scrape"><span class="n">3</span><span class="lbl">Open pages</span></li>
+        <li data-step="ocr"><span class="n">4</span><span class="lbl">Read coupons</span></li>
+        <li data-step="excel"><span class="n">5</span><span class="lbl">Excel</span></li>
+      </ol>
+
+      <div id="confirmBox" class="confirm hidden">
+        <img id="cThumb" alt="" class="confirm-thumb">
+        <div class="confirm-body">
+          <span class="eyebrow">Is this the article to scrape?</span>
+          <h3 id="cTitle"></h3>
+          <dl class="meta">
+            <div><dt>Published</dt><dd id="cDate"></dd></div>
+            <div><dt>Valid</dt><dd id="cPeriod"></dd></div>
+            <div><dt>Coupon pages</dt><dd id="cPages"></dd></div>
+            <div><dt>Sheet type</dt><dd><span id="cMode" class="badge"></span></dd></div>
+          </dl>
+          <a id="cOpen" class="link" target="_blank" rel="noopener">Open the article in a new tab ↗</a>
+          <div class="actions">
+            <button id="approve" class="btn btn-primary" type="button"><span class="spinner" aria-hidden="true"></span><span>Yes, scrape this</span></button>
+            <button id="reject" class="btn btn-ghost" type="button">No, stop</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="progressBox">
+        <div class="status-row">
+          <span class="status-main"><span id="statusSpin" class="spinner spinner-sm" aria-hidden="true"></span><span id="statusText" class="status-text">Starting…</span></span>
+          <span id="percent" class="muted mono">0%</span>
+        </div>
+        <div class="bar"><div id="barFill" class="bar-fill"></div></div>
+        <div id="thumbs" class="thumbs"></div>
+        <details class="log">
+          <summary>Activity log</summary>
+          <pre id="log"></pre>
+        </details>
+      </div>
+
+      <div id="resultBox" class="hidden">
+        <div class="result-head">
+          <div>
+            <span class="eyebrow ok">Finished</span>
+            <h3 id="rTitle"></h3>
+            <p class="muted mono" id="rFile"></p>
+          </div>
+          <button id="download" class="btn btn-primary" type="button">Download Excel</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat-v" id="sRows">0</span><span class="stat-l">Coupons</span></div>
+          <div class="stat"><span class="stat-v" id="sPages">0</span><span class="stat-l">Pages</span></div>
+          <div class="stat"><span class="stat-v" id="sDisc">0</span><span class="stat-l">With a discount</span></div>
+          <div class="stat"><span class="stat-v" id="sType">–</span><span class="stat-l">Sheet type</span></div>
+        </div>
+        <div class="table-tools">
+          <input id="filter" type="search" placeholder="Filter rows…" aria-label="Filter rows">
+          <span class="muted" id="rowCount"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="preview">
+            <thead><tr>
+              <th>Brand</th><th>Description</th><th>Discount</th><th class="num">Value</th>
+              <th>Limit</th><th>Channel</th><th>Period</th><th class="num">Price</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="stopBox" class="hidden notice">
+        <strong id="stopTitle"></strong>
+        <p id="stopText" class="muted"></p>
+        <div class="actions hidden" id="resumeActions">
+          <button id="resume" class="btn btn-primary btn-sm" type="button"><span class="spinner spinner-sm" aria-hidden="true"></span><span>Continue where it stopped</span></button>
+          <button id="discard" class="btn btn-ghost btn-sm" type="button">Discard and start over</button>
+        </div>
+      </div>
+
+      <div class="run-foot">
+        <button id="newScrape" class="btn btn-ghost btn-sm hidden" type="button">Start another scrape</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head row">
+        <div>
+          <h2>Recent workbooks</h2>
+          <p class="muted">Your latest 5 workbooks are kept here; older ones are removed automatically.</p>
+        </div>
+        <button id="refreshFiles" class="btn btn-ghost btn-sm" type="button"><span class="spinner spinner-sm" aria-hidden="true"></span><span>Refresh</span></button>
+      </div>
+      <ul id="files" class="files" aria-busy="true"><li class="skel-row"><span class="skel"></span><span class="skel short"></span></li><li class="skel-row"><span class="skel"></span><span class="skel short"></span></li></ul>
+    </section>
+  </main>
+
+  <script src="vendor/exceljs.min.js"></script>
+  <script src="lib/brands.js"></script>
+  <script src="lib/parser.js"></script>
+  <script src="lib/checkpoint.js"></script>
+  <script src="lib/site.js"></script>
+  <script src="lib/workbook.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

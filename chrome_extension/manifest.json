@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Coupon Scraper for Costco Insider",
+  "short_name": "Coupon Scraper",
+  "version": "2.0.0",
+  "description": "Paste a Costco Insider weekly or coupon-book link, confirm it, and download the coupons as an Excel workbook.",
+  "action": { "default_title": "Open Coupon Scraper", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" } },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["downloads", "storage", "tabs"],
+  "host_permissions": ["http://127.0.0.1:8765/*"]
+}

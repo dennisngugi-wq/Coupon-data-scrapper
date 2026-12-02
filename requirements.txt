@@ -1,0 +1,6 @@
+playwright
+rapidocr
+onnxruntime
+openpyxl
+pillow
+numpy

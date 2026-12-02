@@ -1,0 +1,6 @@
+Coupon Scraper bundles these components (all run locally in the browser):
+
+- ONNX Runtime Web 1.20.1 (vendor/ort*) - MIT License, Copyright (c) Microsoft Corporation.
+- ExcelJS 4.4.0 (vendor/exceljs.min.js) - MIT License, Copyright (c) 2014-2019 Guyon Roche.
+- PP-OCRv6 small detection and recognition models (models/*.onnx), from PaddleOCR via
+  RapidOCR - Apache License 2.0, Copyright (c) PaddlePaddle Authors / RapidAI.

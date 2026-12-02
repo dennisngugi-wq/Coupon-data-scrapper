@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupon Scraper – Install</title>
+<style>
+  :root { --bg:#f4f6fb; --surface:#fff; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; --primary:#1e40af; --soft:#e0e7ff; --ok:#15803d; --oksoft:#dcfce7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1120; --surface:#111827; --border:#1f2a3d; --text:#e5e7eb; --muted:#94a3b8; --primary:#60a5fa; --soft:#1e293b; --ok:#4ade80; --oksoft:#052e16; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:40px 16px 64px; }
+  header { display:flex; gap:14px; align-items:center; margin-bottom:8px; }
+  header img { width:48px; height:48px; }
+  h1 { font-size:28px; margin:0; letter-spacing:-.02em; }
+  .lead { color:var(--muted); margin:6px 0 28px; font-size:17px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:18px; }
+  .download { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; }
+  .btn { display:inline-block; background:var(--primary); color:#fff; text-decoration:none; font-weight:700; padding:12px 22px; border-radius:12px; }
+  .btn:hover { filter:brightness(1.08); }
+  ol.steps { list-style:none; counter-reset:s; padding:0; margin:0; }
+  ol.steps > li { counter-increment:s; position:relative; padding:0 0 22px 52px; }
+  ol.steps > li::before { content:counter(s); position:absolute; left:0; top:-2px; width:34px; height:34px; border-radius:50%; background:var(--soft); color:var(--primary); font-weight:800; display:grid; place-items:center; }
+  ol.steps > li:last-child { padding-bottom:0; }
+  h2 { font-size:19px; margin:0 0 14px; }
+  h3 { font-size:16px; margin:0 0 4px; }
+  code, kbd { font-family:ui-monospace,Menlo,Consolas,monospace; background:var(--soft); padding:2px 7px; border-radius:6px; font-size:14px; }
+  .muted { color:var(--muted); }
+  .note { background:var(--oksoft); border-radius:12px; padding:14px 16px; }
+  .mock { margin-top:10px; border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:14px; display:flex; gap:10px; align-items:center; background:var(--bg); }
+  .toggle { width:34px; height:20px; border-radius:999px; background:var(--primary); position:relative; flex:none; }
+  .toggle::after { content:""; position:absolute; right:3px; top:3px; width:14px; height:14px; border-radius:50%; background:#fff; }
+  .pill { border:1px solid var(--border); border-radius:8px; padding:4px 10px; font-weight:600; background:var(--surface); }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon128.png" alt="">
+    <div><h1>Coupon Scraper</h1></div>
+  </header>
+  <p class="lead">Turns Costco Insider weekly coupons and monthly coupon books into Excel. Paste a link, press Start, and the workbook downloads. Everything runs inside Google Chrome; there's nothing else to install.</p>
+
+  <div class="card download">
+    <div>
+      <h2 style="margin:0">Download</h2>
+      <div class="muted">Version 1.0.0 · for Google Chrome (also Microsoft Edge and Brave) on Windows, Mac and Linux</div>
+    </div>
+    <a class="btn" href="CouponScraper-1.0.0.zip" download>Download CouponScraper-1.0.0.zip</a>
+  </div>
+
+  <div class="card">
+    <h2>Install (about one minute, once)</h2>
+    <ol class="steps">
+      <li><h3>Unzip the download</h3>
+        Open your <b>Downloads</b> folder, right-click <code>CouponScraper-1.0.0.zip</code> and choose <b>Extract All…</b> (Windows) or double-click it (Mac).
+        You'll get a folder named <code>CouponScraper</code>. Keep this folder; don't delete it after installing.</li>
+      <li><h3>Open Chrome's extensions page</h3>
+        In Chrome's address bar type <code>chrome://extensions</code> and press <kbd>Enter</kbd>.</li>
+      <li><h3>Turn on Developer mode</h3>
+        Switch on <b>Developer mode</b> in the top-right corner of that page.
+        <div class="mock"><span>Developer mode</span><span class="toggle" aria-hidden="true"></span></div></li>
+      <li><h3>Click “Load unpacked” and choose the folder</h3>
+        Click <b>Load unpacked</b> (top-left) and select the <code>CouponScraper</code> folder from step 1 (the one that contains <code>manifest.json</code>).
+        <div class="mock"><span class="pill">Load unpacked</span><span class="pill">Pack extension</span><span class="pill">Update</span></div></li>
+      <li><h3>Done: the Coupon Scraper page opens</h3>
+        Coupon Scraper opens in a new tab. To keep it one click away, click the puzzle-piece icon in Chrome's toolbar and pin <b>Coupon Scraper</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Use it every week</h2>
+    <ol class="steps">
+      <li>Click the <b>Coupon Scraper</b> icon in Chrome's toolbar.</li>
+      <li>Paste a link and press <b>Start</b>:
+        <ul>
+          <li>a weekly coupons article, e.g. <code>costcoinsider.com/costco-november-30th-2026-coupons/</code></li>
+          <li>a coupon book article, e.g. <code>costcoinsider.com/costco-december-2026-coupon-book/</code></li>
+          <li>or the Coupons page <code>costcoinsider.com/category/coupons/</code>: it finds the newest article and asks <b>“Is this the article to scrape?”</b>. Choose <b>Yes</b> to continue or <b>No</b> to stop and paste another link.</li>
+        </ul></li>
+      <li>Wait while it opens each coupon page, reads the coupons and builds the workbook (about 30 seconds for a weekly article, 4–5 minutes for a coupon book). Keep the Coupon Scraper tab open meanwhile.</li>
+      <li>The Excel file downloads automatically. Past workbooks stay under <b>Recent workbooks</b> for re-downloading.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Weekly vs monthly sheets</h2>
+    <table>
+      <tr><th></th><th>Weekly</th><th>Monthly (coupon book)</th></tr>
+      <tr><td>Discount</td><td>As printed: <code>$5 OFF</code>, <code>$7 OFF PER PKG</code></td><td><code>SAVE $3</code></td></tr>
+      <tr><td>Dates</td><td>Each coupon's own dates</td><td>One date range for the whole book</td></tr>
+      <tr><td>File name</td><td><code>2026-12-01_1st December 2026_Weekly Insider Deals.xlsx</code></td><td><code>2026-12-01_December 2026_Coupon Books.xlsx</code></td></tr>
+    </table>
+    <p class="muted" style="margin-bottom:0">The type is detected from the link; you can also pick Weekly or Monthly yourself.</p>
+  </div>
+
+  <div class="card">
+    <h2>Questions</h2>
+    <p><b>Why not the Chrome Web Store?</b> This copy is shared directly, so Chrome needs Developer mode to load it. Chrome may show a reminder about developer-mode extensions when it starts; it's safe to keep this one.</p>
+    <p><b>Is my data sent anywhere?</b> No. The extension only visits costcoinsider.com. Reading the coupons and building the Excel file happen on your computer.</p>
+    <p style="margin-bottom:0"><b>Updating:</b> download the new zip, replace the old <code>CouponScraper</code> folder with the new one, then click the reload ↻ icon on Coupon Scraper in <code>chrome://extensions</code>.</p>
+  </div>
+</div>
+</body>
+</html>
