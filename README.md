@@ -54,25 +54,44 @@ Outputs:
 - one combined workbook for multi-article runs:
   `YYYY-MM-DD_Costco Coupons Combined.xlsx`
 
-## Chrome extension (paste a link → Excel)
+## Chrome extension (recommended): get it, load it, paste a link
 
-1. Start the local engine (runs Playwright + OCR on this computer, localhost only):
+The `extension/` folder is a self-contained Chrome extension. OCR runs inside
+the browser, so there is no Python, server or install step.
+
+1. **Get it**: download this repo (green **Code** button, then **Download ZIP**, and unzip it)
+   or clone it:
 
    ```bash
-   ./start_server.sh
+   git clone https://github.com/dennisngugi-wq/Coupon-data-scrapper.git
    ```
 
-2. Load the extension once: open `chrome://extensions`, turn on **Developer mode**,
-   click **Load unpacked** and choose the `chrome_extension/` folder.
-3. Click the extension icon. Paste a link (or open the extension while on a
-   costcoinsider.com page) and press **Start**.
-   - Article link (weekly coupons or a coupon book): scraped directly.
-   - Coupons page (`https://www.costcoinsider.com/category/coupons/`): the first
-     **Read More** article is shown for you to confirm. **Yes** continues, **No** stops
-     and waits for the correct link.
-4. The engine opens the article, clicks every coupon page and its image to the
-   full-size file (kept in a temporary folder), runs OCR, builds the workbook in
-   `outputs/` and the extension downloads it.
+2. **Load it** (once): open `chrome://extensions`, turn on **Developer mode**
+   (top right), click **Load unpacked** and choose the `extension/` folder
+   (the one containing `manifest.json`).
+3. **Paste a link**: click the extension icon and paste a link into **Link**:
+   - a weekly article, for example
+     `https://www.costcoinsider.com/costco-november-30th-2026-coupons/`
+   - a coupon book article
+   - or the Coupons page `https://www.costcoinsider.com/category/coupons/`
+     (the **Latest from Coupons page** button fills this in). The newest article is
+     shown for you to confirm: **Yes, scrape this** continues, **No, stop** cancels.
+4. Leave **Auto** selected (coupon book links become Monthly, everything else
+   Weekly), or force **Weekly** / **Monthly**. Press **Start**.
+5. When it finishes, preview and filter the rows, then press **Download Excel**.
+   If it stops part-way, press **Continue where it stopped**.
+
+To update later, pull or re-download the repo, then click the reload icon on the
+extension at `chrome://extensions`.
+
+### Alternative: extension + local Python engine
+
+`chrome_extension/` is the older version that sends the link to a local Python
+engine (Playwright + OCR, localhost only):
+
+1. Start the engine: `./start_server.sh`
+2. Load `chrome_extension/` with **Load unpacked**, as above.
+3. Paste a link and press **Start**. Workbooks are written to `outputs/` and downloaded.
 
 Sheet type is detected from the link (coupon book → Monthly, otherwise Weekly) or
 chosen with the Auto / Weekly / Monthly switch:
